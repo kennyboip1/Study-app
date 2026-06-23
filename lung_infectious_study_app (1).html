@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lung & Infectious Diseases — Exam Prep</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f8f8f6;
+    --surface: #ffffff;
+    --border: #e2e2dc;
+    --border-strong: #c8c8c0;
+    --text: #1a1a18;
+    --text-muted: #6b6b66;
+    --text-faint: #9b9b96;
+    --teal: #0f6e56;
+    --teal-light: #e1f5ee;
+    --teal-mid: #5dcaa5;
+    --blue: #185fa5;
+    --blue-light: #e6f1fb;
+    --red: #a32d2d;
+    --red-light: #fcebeb;
+    --red-mid: #f09595;
+    --amber: #854f0b;
+    --amber-light: #faeeda;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .app-title { font-size: 17px; font-weight: 600; color: var(--text); }
+  .app-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+  .score-pill {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    min-width: 110px;
+    text-align: center;
+  }
+
+  main { max-width: 700px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 4px;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+
+  .tab.active {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+
+  .filter-btn {
+    padding: 5px 13px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+
+  .filter-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+
+  .progress-wrap { margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px; }
+  .progress-bar { flex: 1; height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 5px; background: var(--teal); border-radius: 99px; transition: width 0.3s; width: 0%; }
+  .progress-label { font-size: 12px; color: var(--text-faint); white-space: nowrap; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .cat-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--blue-light);
+    color: var(--blue);
+    margin-bottom: 14px;
+  }
+
+  .question { font-size: 16px; font-weight: 500; color: var(--text); line-height: 1.55; margin-bottom: 1.25rem; }
+
+  .answer-box {
+    background: var(--teal-light);
+    border: 1px solid var(--teal-mid);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    font-size: 14px;
+    color: #085041;
+    line-height: 1.7;
+    display: none;
+    margin-bottom: 1rem;
+  }
+
+  .answer-box.show { display: block; }
+
+  .answer-box ul { padding-left: 1.3rem; }
+  .answer-box li { margin-bottom: 5px; }
+
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .btn {
+    padding: 8px 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.15s;
+  }
+
+  .btn:hover { background: var(--bg); }
+
+  .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .btn-primary:hover { background: #0d5e48; }
+
+  .btn-success { background: var(--teal-light); color: var(--teal); border-color: var(--teal-mid); }
+  .btn-danger { background: var(--red-light); color: var(--red); border-color: var(--red-mid); }
+
+  .nav-btns { display: flex; gap: 8px; }
+
+  .mcq-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 11px 15px;
+    margin-bottom: 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.15s;
+    line-height: 1.5;
+  }
+
+  .mcq-option:hover:not(:disabled) { background: var(--bg); border-color: var(--border-strong); }
+  .mcq-option.correct { background: var(--teal-light); color: #085041; border-color: var(--teal-mid); font-weight: 500; }
+  .mcq-option.wrong { background: var(--red-light); color: var(--red); border-color: var(--red-mid); }
+
+  .explain-box {
+    background: var(--amber-light);
+    border: 1px solid #efcf85;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--amber);
+    line-height: 1.6;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .explain-box.show { display: block; }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 1rem;
+    display: none;
+  }
+
+  .score-tile {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 10px;
+    text-align: center;
+  }
+
+  .score-num { font-size: 26px; font-weight: 600; }
+  .score-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .s-c .score-num { color: var(--teal); }
+  .s-w .score-num { color: var(--red); }
+
+  .shuffle-btn { margin-left: auto; }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 480px) {
+    header { padding: 0.75rem 1rem; }
+    .card { padding: 1.25rem 1rem; }
+    .question { font-size: 15px; }
+    .score-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="app-title">Lung &amp; Infectious Diseases</div>
+    <div class="app-sub">Exam prep — flashcards + MCQs</div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <div class="score-pill" id="score-pill">0 ✓ &nbsp; 0 ✗</div>
+    <button class="btn shuffle-btn" onclick="shuffleCards()">⇄ Shuffle</button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab active" onclick="switchMode('flash')">📋 Flashcards</button>
+    <button class="tab" onclick="switchMode('mcq')">🧠 MCQs</button>
+  </div>
+
+  <div class="filter-row" id="filter-row"></div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div class="progress-label" id="progress-label">1 / 1</div>
+  </div>
+
+  <!-- FLASHCARD MODE -->
+  <div id="flash-mode">
+    <div class="card">
+      <div class="cat-badge" id="fc-cat"></div>
+      <div class="question" id="fc-q"></div>
+      <div class="answer-box" id="fc-a"></div>
+      <div class="controls">
+        <button class="btn btn-primary" id="reveal-btn" onclick="revealAnswer()">Reveal answer</button>
+        <div id="grade-btns" style="display:none;gap:8px;display:none">
+          <button class="btn btn-success" onclick="gradeCard(true)">✓ Got it</button>
+          <button class="btn btn-danger" onclick="gradeCard(false)">✗ Missed</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn" onclick="prevCard()">← Prev</button>
+      <button class="btn" onclick="nextCard()">Next →</button>
+    </div>
+  </div>
+
+  <!-- MCQ MODE -->
+  <div id="mcq-mode" class="hidden">
+    <div class="card">
+      <div class="cat-badge" id="mcq-cat"></div>
+      <div class="question" id="mcq-q"></div>
+      <div id="mcq-options"></div>
+      <div class="explain-box" id="mcq-explain"></div>
+      <div class="controls" style="margin-top:1rem;">
+        <button class="btn btn-primary hidden" id="mcq-next-btn" onclick="nextMCQ()">Next question →</button>
+      </div>
+    </div>
+    <div class="score-grid" id="score-grid">
+      <div class="score-tile s-c"><div class="score-num" id="s-correct">0</div><div class="score-lbl">Correct</div></div>
+      <div class="score-tile s-w"><div class="score-num" id="s-wrong">0</div><div class="score-lbl">Wrong</div></div>
+      <div class="score-tile"><div class="score-num" id="s-pct">—</div><div class="score-lbl">Score</div></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const ALL_DATA = [
+  {cat:"Respiratory", q:"What are the 3 types of bronchial asthma?", a:["Allergic","Non-allergic","Mixed"]},
+  {cat:"Respiratory", q:"Name 4 classic clinical features of bronchial asthma.", a:["Recurrent dyspnea","Wheezing","Cough","Chest tightness — triggered by allergens, exercise, cold air, or infection"]},
+  {cat:"Respiratory", q:"What are the key differentials for bronchial asthma?", a:["COPD","Chronic bronchitis","Heart failure","Bronchiectasis"]},
+  {cat:"Respiratory", q:"What is the first-line treatment in a severe asthma attack?", a:["Inhaled corticosteroids + bronchodilators","Add oxygen in severe attacks","Avoid triggers"]},
+  {cat:"TB Radiology", q:"Radiological features of infiltrative pulmonary tuberculosis?", a:["Infiltrative lesion >1 cm","Perifocal inflammation","Usually upper lobes","May connect to lung root","Cavitation may develop"]},
+  {cat:"TB Radiology", q:"Describe the X-ray appearance of miliary tuberculosis.", a:["Multiple 1–2 mm nodules","Bilateral diffuse distribution","Uniform millet-seed appearance","Symmetrical both lungs"]},
+  {cat:"TB Radiology", q:"Focal TB on CXR — what are the key features?", a:["One or more foci ≤1 cm","Upper lobes","Limited to 1–2 segments","No lymphangitis","No hilar lymphadenopathy"]},
+  {cat:"TB Radiology", q:"What is the primary tuberculous complex on CXR?", a:["Ghon focus (primary pulmonary focus)","Lymphangitis","Hilar lymphadenopathy","May calcify → Ghon complex"]},
+  {cat:"TB Radiology", q:"Tuberculoma on CXR — describe it.", a:["Round, well-defined lesion >1 cm","Solitary or multiple","May contain calcification","Must differentiate from lung tumor"]},
+  {cat:"TB Radiology", q:"Fibro-cavernous TB radiological features?", a:["Thick-walled cavity","Surrounding fibrosis","Perifocal infiltration","Reduced lung volume","Mediastinal shift toward affected side"]},
+  {cat:"TB Radiology", q:"Disseminated TB on CXR — what do you see?", a:["Multiple bilateral pulmonary foci","Often symmetrical","Acute: numerous small nodules","Chronic: lesions at different stages","Thin-walled cavities may be present"]},
+  {cat:"TB Radiology", q:"Bronchadenitis (tuberculous intrathoracic lymphadenopathy) on imaging?", a:["Enlarged hilar/mediastinal nodes","Widening of lung root shadow","Infiltrative or tumorous appearance","CT more sensitive than CXR"]},
+  {cat:"TB Radiology", q:"Exudative pleurisy (pleural effusion) on CXR?", a:["Homogeneous opacity lower lung field","Blunting of costophrenic angle","Fluid level rises upward","Compression of adjacent lung","May be free or loculated"]},
+  {cat:"TB Radiology", q:"Spontaneous pneumothorax on CXR?", a:["Air in pleural cavity","Visible pleural line","Absence of lung markings beyond pleural line","Tension PTX: mediastinal shift to opposite side"]},
+  {cat:"Respiratory", q:"What are the 3 COPD phenotypes?", a:["Bronchitic phenotype","Emphysematous phenotype","Mixed phenotype"]},
+  {cat:"Respiratory", q:"COPD treatment — 5 key steps?", a:["Smoking cessation","Bronchodilators","Inhaled corticosteroids (selected patients)","Pulmonary rehabilitation","Oxygen therapy if needed"]},
+  {cat:"Respiratory", q:"Lobar pneumonia — most common cause and classic sputum type?", a:["Streptococcus pneumoniae","Classic = rusty sputum (blood-tinged due to alveolar exudate)"]},
+  {cat:"Respiratory", q:"4 differentials for lobar pneumonia?", a:["Tuberculosis","Lung abscess","Caseous pneumonia","Pulmonary infarction"]},
+  {cat:"Respiratory", q:"ARDS pathogenesis in one sentence?", a:["Diffuse alveolar-capillary membrane damage → increased permeability → pulmonary edema → severe hypoxemia resistant to O₂"]},
+  {cat:"Respiratory", q:"ARDS treatment — 3 core interventions?", a:["Treat underlying cause","Mechanical ventilation with PEEP","Oxygen therapy + ICU monitoring"]},
+  {cat:"Respiratory", q:"Lung abscess — classic clinical clue after rupture into bronchus?", a:["Large amount of foul-smelling purulent sputum (sudden copious expectoration)"]},
+  {cat:"Respiratory", q:"Lung gangrene — 3 classic clinical features?", a:["Chocolate-colored sputum","Foul-smelling breath","Spreading destructive cavity on CXR"]},
+  {cat:"Respiratory", q:"Klebsiella (Friedländer) pneumonia — classic triad?", a:["Diabetes mellitus + Alcoholism + Currant jelly sputum"]},
+  {cat:"Respiratory", q:"Ornithosis pneumonia — key exposure history?", a:["Prolonged contact with birds (Chlamydia psittaci)"]},
+  {cat:"Respiratory", q:"Caseous pneumonia vs lobar pneumonia — key treatment difference?", a:["Caseous pneumonia: anti-TB drugs (not antibiotics). More severe intoxication, hemoptysis."]},
+  {cat:"Respiratory", q:"What HRCT pattern is seen in bronchiolitis obliterans?", a:["Air trapping","Mosaic pattern","Tree-in-bud appearance"]},
+  {cat:"Respiratory", q:"Idiopathic pulmonary fibrosis — 2 disease-modifying drugs?", a:["Nintedanib","Pirfenidone"]},
+  {cat:"Respiratory", q:"Cystic fibrosis — GI manifestation alongside lung disease?", a:["Pancreatic insufficiency and steatorrhea + poor growth despite good appetite"]},
+  {cat:"Respiratory", q:"ILD — 4 main classification categories?", a:["Idiopathic interstitial pneumonias","Autoimmune-related ILD","Hypersensitivity pneumonitis","Sarcoidosis/granulomatous diseases"]},
+  {cat:"Respiratory", q:"Sarcoidosis — what biopsy finding confirms diagnosis?", a:["Non-caseating granulomas. Also: bilateral hilar lymphadenopathy + elevated ACE level"]},
+  {cat:"Respiratory", q:"Bronchiectasis — etiopathogenesis in one sentence?", a:["Irreversible bronchial dilatation due to recurrent infection and destruction of the bronchial wall"]},
+  {cat:"Respiratory", q:"Bronchiectasis — 3 classic clinical features?", a:["Chronic productive cough","Large amounts of purulent sputum","Recurrent fever + dyspnea + hemoptysis"]},
+  {cat:"Respiratory", q:"What is a Mantoux reaction considered hyperergic?", a:["Presence of lymphangitis OR vesicle formation — regardless of papule size"]},
+  {cat:"TB Clinical", q:"Fibro-cavernous TB — what are the 3 forms?", a:["Limited stable form","Slowly progressive form","Rapidly progressive form"]},
+  {cat:"TB Clinical", q:"Primary tuberculosis — 3 forms?", a:["Tuberculous intoxication","Primary tuberculous complex","Intrathoracic lymph node tuberculosis"]},
+  {cat:"TB Clinical", q:"Tuberculous intoxication in children — 5 clinical features?", a:["Weakness/fatigue","Weight loss","Low-grade fever","Night sweats","Enlarged peripheral lymph nodes"]},
+  {cat:"TB Clinical", q:"Tuberculous pleurisy treatment?", a:["Anti-TB drugs + pleural puncture","Drainage if empyema develops","Supportive therapy"]},
+  {cat:"TB Clinical", q:"Subacute disseminated pulmonary TB — CXR findings?", a:["Multiple bilateral apicocaudal foci up to 10mm","Thin-walled cavities in infraclavicular regions","Tendency to merge"]},
+  {cat:"Infection", q:"Measles rash — describe it and where it starts.", a:["Maculopapular rash","Starts on face/hairline → spreads down to trunk and extremities","Associated with Koplik spots on buccal mucosa"]},
+  {cat:"Infection", q:"What are Koplik spots and where are they found?", a:["Pathognomonic white spots on buccal mucosa — appear BEFORE the rash in measles"]},
+  {cat:"Infection", q:"4 complications of measles?", a:["Pneumonia","Otitis media","Encephalitis","Subacute sclerosing panencephalitis (SSPE)"]},
+  {cat:"Infection", q:"Measles prevention?", a:["MMR vaccine. Immunoglobulin after exposure for high-risk individuals."]},
+  {cat:"Infection", q:"Scarlet fever rash — 3 distinguishing features?", a:["Sandpaper-like rash","Strawberry tongue","Pastia lines — associated with streptococcal pharyngitis"]},
+  {cat:"Infection", q:"Rubella rash — 2 classic features?", a:["Mild maculopapular rash lasting ≤3 days","Occipital and postauricular lymphadenopathy"]},
+  {cat:"Infection", q:"Chickenpox rash — 3 key features?", a:["Vesicular rash in crops","Lesions at different stages simultaneously (macules, papules, vesicles, crusts)","Predominantly on trunk"]},
+  {cat:"Infection", q:"Meningococcemia rash — what makes it distinctive?", a:["Petechial or purpuric rash — NON-BLANCHING","Toxic appearance","May progress to septic shock"]},
+  {cat:"Infection", q:"Scarlet fever — drug of choice?", a:["Penicillin (macrolides if penicillin allergy)"]},
+  {cat:"Infection", q:"3 serious complications of scarlet fever?", a:["Acute rheumatic fever","Post-streptococcal glomerulonephritis","Otitis media / sinusitis"]},
+  {cat:"Infection", q:"Cholera — clinical features of SEVERE dehydration?", a:["Hypotension","Anuria","Shock","Severe weakness and lethargy"]},
+  {cat:"Infection", q:"Salmonellosis vs Shigellosis — key stool difference?", a:["Salmonella: watery or inflammatory diarrhea (may cause bacteremia)","Shigella: bloody mucous stool + tenesmus = dysentery picture"]},
+  {cat:"Infection", q:"Influenza vs Rhinovirus — clinical difference?", a:["Influenza: abrupt onset, high fever, myalgia, headache","Rhinovirus: rhinorrhea + sneezing predominate, mild systemic symptoms"]},
+  {cat:"Infection", q:"Which viral hepatitis types are enterally transmitted?", a:["Hepatitis A (HAV) and Hepatitis E (HEV)"]},
+  {cat:"Infection", q:"Hepatitis A — does it become chronic?", a:["No. Self-limiting. Features: jaundice, dark urine, pale stool, RUQ pain, nausea."]},
+  {cat:"Infection", q:"Hepatitis C — why is it dangerous long-term?", a:["Often asymptomatic initially → chronic hepatitis → cirrhosis → hepatocellular carcinoma"]},
+  {cat:"Infection", q:"Tetanus — 4 classic clinical features?", a:["Trismus (lockjaw)","Muscle rigidity","Risus sardonicus","Opisthotonus in severe cases"]},
+  {cat:"Infection", q:"Tetanus prevention — 3 key measures?", a:["Tetanus vaccination (toxoid)","Proper wound cleaning","Tetanus immunoglobulin for high-risk wounds"]},
+  {cat:"Infection", q:"Meningococcal infection — 3 major complications?", a:["Septic shock","Waterhouse-Friderichsen syndrome","DIC / meningoencephalitis / hearing loss"]},
+  {cat:"Infection", q:"Rabies clinical course — 4 stages in order?", a:["1. Incubation (weeks-months, asymptomatic)","2. Prodromal (fever, pain/tingling at bite site)","3. Neurological (hydrophobia, aerophobia, agitation, spasms)","4. Paralytic (progressive paralysis → coma → death)"]},
+  {cat:"Infection", q:"Malaria — 4 serious complications?", a:["Cerebral malaria","Severe anemia","Acute kidney injury","Pulmonary edema / hypoglycemia"]},
+  {cat:"Infection", q:"Malaria treatment — first-line for P. falciparum?", a:["Artemisinin-based combination therapy (ACT)","Primaquine for liver stages in vivax/ovale"]},
+  {cat:"Infection", q:"4 clinical forms of erysipelas?", a:["Erythematous","Erythematous-bullous","Erythematous-hemorrhagic","Bullous-hemorrhagic"]},
+];
+
+const MCQ_DATA = [
+  {cat:"Respiratory", q:"A patient has recurrent episodes of wheezing, cough, and dyspnea triggered by cold air and exercise. Which diagnosis fits best?", options:["COPD","Bronchial asthma","Bronchiectasis","Heart failure"], correct:1, explain:"Recurrent episodic wheeze triggered by environmental factors is classic asthma. COPD is progressive and rarely episodic."},
+  {cat:"TB Radiology", q:"CXR shows multiple 1–2 mm nodules bilaterally in a symmetric millet-seed pattern. Diagnosis?", options:["Disseminated TB","Miliary tuberculosis","Infiltrative TB","Focal TB"], correct:1, explain:"Millet-seed = miliary TB. Disseminated TB has larger/varied lesions at different stages."},
+  {cat:"Respiratory", q:"A 55-year-old presents with rusty sputum, high fever, pleuritic chest pain and lobar consolidation on CXR. Most likely organism?", options:["Klebsiella pneumoniae","Mycoplasma pneumoniae","Streptococcus pneumoniae","Legionella"], correct:2, explain:"Rusty sputum + lobar consolidation = classic pneumococcal lobar pneumonia."},
+  {cat:"Respiratory", q:"Which finding distinguishes ARDS from cardiogenic pulmonary edema?", options:["Bilateral infiltrates on CXR","Hypoxemia unresponsive to high-flow O₂","Elevated BNP","Orthopnea"], correct:1, explain:"Hypoxemia refractory to O₂ is the hallmark of ARDS due to intrapulmonary shunting. Orthopnea/elevated BNP suggest cardiac etiology."},
+  {cat:"Infection", q:"A child develops a maculopapular rash starting at the hairline with Koplik spots on the buccal mucosa. Diagnosis?", options:["Rubella","Scarlet fever","Measles","Chickenpox"], correct:2, explain:"Koplik spots are pathognomonic for measles. The rash spreads craniocaudally."},
+  {cat:"Infection", q:"Patient presents with trismus, risus sardonicus, and opisthotonus after a wound injury. Diagnosis?", options:["Meningococcal infection","Tetanus","Rabies","Malaria"], correct:1, explain:"Trismus (lockjaw) + risus sardonicus + muscle spasms after wound = tetanus."},
+  {cat:"Infection", q:"A 63-year-old alcoholic diabetic presents with currant jelly sputum and destructive pneumonia on CXR. Most likely pathogen?", options:["Streptococcus pneumoniae","Klebsiella pneumoniae","Mycoplasma","Legionella"], correct:1, explain:"Currant jelly sputum + diabetes + alcoholism = Friedländer's (Klebsiella) pneumonia."},
+  {cat:"Respiratory", q:"COPD is distinguished from asthma spirometrically by:", options:["FEV1 <80% predicted","Reversible airflow obstruction","FEV1/FVC <70% that does NOT fully reverse post-bronchodilator","FVC <80% predicted"], correct:2, explain:"The irreversibility of FEV1/FVC <70% post-bronchodilator distinguishes COPD from asthma."},
+  {cat:"Infection", q:"Which hepatitis virus does NOT cause chronic infection?", options:["Hepatitis B","Hepatitis C","Hepatitis A","Hepatitis D"], correct:2, explain:"Hepatitis A (and E) are enterally transmitted and self-limiting — they do not become chronic."},
+  {cat:"Infection", q:"A patient bitten by an animal presents with hydrophobia, aerophobia, and agitation. Which stage of rabies?", options:["Prodromal stage","Incubation stage","Neurological stage","Paralytic stage"], correct:2, explain:"Hydrophobia + aerophobia + agitation = neurological (excitatory) stage of rabies."},
+  {cat:"TB Radiology", q:"The pathognomonic CXR feature of fibro-cavernous TB is:", options:["Ghon focus with hilar nodes","Thin-walled bilateral cavities","Thick-walled cavity with surrounding fibrosis and mediastinal shift","Bilateral millet-seed nodules"], correct:2, explain:"Thick-walled cavity + surrounding fibrosis + mediastinal shift toward affected side = fibro-cavernous TB."},
+  {cat:"Infection", q:"What distinguishes shigellosis from salmonellosis clinically?", options:["Presence of fever","Bloody mucous stool with tenesmus","Bacteremia","Watery diarrhea"], correct:1, explain:"Shigella causes dysentery — bloody mucous stool with tenesmus. Salmonella more often causes watery diarrhea and bacteremia."},
+  {cat:"Respiratory", q:"Which ILD requires biopsy showing non-caseating granulomas for confirmation?", options:["IPF","Hypersensitivity pneumonitis","Sarcoidosis","Bronchiolitis obliterans"], correct:2, explain:"Non-caseating granulomas = sarcoidosis. IPF is diagnosed by UIP pattern on HRCT."},
+  {cat:"Infection", q:"First-line treatment for P. falciparum malaria?", options:["Chloroquine","Primaquine","Artemisinin-based combination therapy (ACT)","Metronidazole"], correct:2, explain:"ACT is first-line for falciparum. Primaquine is used to eradicate liver stages in vivax/ovale."},
+  {cat:"Respiratory", q:"A patient with bird exposure presents with focal pulmonary infiltrates, myalgia, low-grade fever, and headache. Diagnosis?", options:["Legionella pneumonia","Mycoplasma pneumonia","Ornithosis (Chlamydia psittaci)","Pneumococcal pneumonia"], correct:2, explain:"Bird exposure + atypical pneumonia = Ornithosis (C. psittaci). Legionella is linked to water sources (cooling towers, hotels)."},
+  {cat:"Respiratory", q:"A 43-year-old presents with 40°C fever, chocolate-colored sputum, foul-smelling breath, and a spreading destructive cavity on CXR. Diagnosis?", options:["Lung abscess","Caseous pneumonia","Lung gangrene","Fibro-cavernous TB"], correct:2, explain:"Chocolate sputum + foul breath + spreading destructive cavity = lung gangrene. Lung abscess has purulent (not chocolate) sputum and doesn't spread as rapidly."},
+  {cat:"Infection", q:"A 6-year-old's Mantoux test shows a 9mm papule with lymphangitis and vesicle formation. How is this classified?", options:["Negative reaction","Normal positive reaction","Hyperergic reaction","Doubtful reaction"], correct:2, explain:"Lymphangitis OR vesicle formation makes a Mantoux reaction hyperergic, regardless of papule size."},
+  {cat:"TB Clinical", q:"Which drug combination is used for primary tuberculosis treatment?", options:["Penicillin + Metronidazole","Anti-tuberculosis drugs (RHEZ regimen)","Macrolides + corticosteroids","Broad-spectrum antibiotics"], correct:1, explain:"TB is treated with anti-TB drugs — Rifampicin, Isoniazid, Ethambutol, Pyrazinamide (RHEZ). Antibiotics do not treat TB."},
+  {cat:"Infection", q:"A chickenpox rash is described as 'all stages at once.' What does this mean?", options:["Only vesicles are present","Only crusts are present","Macules, papules, vesicles, and crusts present simultaneously","Rash appears in one wave"], correct:2, explain:"The hallmark of varicella is polymorphic rash — all stages simultaneously (macules → papules → vesicles → crusts), appearing in successive crops."},
+  {cat:"Respiratory", q:"ILD is confirmed by which investigation combination?", options:["Sputum culture + CBC","HRCT + pulmonary function tests ± lung biopsy","CXR + urine culture","Echocardiogram + spirometry"], correct:1, explain:"ILD diagnosis uses clinical history + HRCT + PFTs. Lung biopsy is added when diagnosis is uncertain."},
+];
+
+let mode = 'flash';
+let fcData = [...ALL_DATA], fcIndex = 0, revealed = false;
+let mcqData = [...MCQ_DATA], mcqIndex = 0, mcqAnswered = false;
+let fcCorrect = 0, fcWrong = 0, mcqCorrect = 0, mcqWrong = 0;
+let activeFilter = 'All';
+
+const cats = ['All', ...new Set(ALL_DATA.map(d => d.cat))];
+
+function buildFilters() {
+  const fr = document.getElementById('filter-row');
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'filter-btn' + (c === 'All' ? ' active' : '');
+    b.textContent = c;
+    b.onclick = () => setFilter(c);
+    fr.appendChild(b);
+  });
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.textContent === cat));
+  if (mode === 'flash') {
+    fcData = cat === 'All' ? [...ALL_DATA] : ALL_DATA.filter(d => d.cat === cat);
+    fcIndex = 0; revealed = false; renderFlash();
+  } else {
+    mcqData = cat === 'All' ? [...MCQ_DATA] : MCQ_DATA.filter(d => d.cat === cat);
+    mcqIndex = 0; mcqAnswered = false; renderMCQ();
+  }
+}
+
+function switchMode(m) {
+  mode = m;
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', (i===0&&m==='flash')||(i===1&&m==='mcq')));
+  document.getElementById('flash-mode').classList.toggle('hidden', m !== 'flash');
+  document.getElementById('mcq-mode').classList.toggle('hidden', m !== 'mcq');
+  setFilter(activeFilter);
+}
+
+function renderFlash() {
+  if (!fcData.length) return;
+  const d = fcData[fcIndex];
+  document.getElementById('fc-cat').textContent = d.cat;
+  document.getElementById('fc-q').textContent = d.q;
+  const ans = document.getElementById('fc-a');
+  ans.innerHTML = '<ul>' + d.a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+  ans.classList.toggle('show', revealed);
+  document.getElementById('reveal-btn').style.display = revealed ? 'none' : '';
+  const gb = document.getElementById('grade-btns');
+  gb.style.display = revealed ? 'flex' : 'none';
+  const total = fcData.length;
+  document.getElementById('progress').style.width = ((fcIndex+1)/total*100) + '%';
+  document.getElementById('progress-label').textContent = (fcIndex+1) + ' / ' + total;
+  updateScorePill();
+}
+
+function revealAnswer() { revealed = true; renderFlash(); }
+
+function gradeCard(correct) {
+  if (correct) fcCorrect++; else fcWrong++;
+  revealed = false;
+  fcIndex = (fcIndex + 1) % fcData.length;
+  renderFlash();
+}
+
+function nextCard() { revealed = false; fcIndex = (fcIndex+1) % fcData.length; renderFlash(); }
+function prevCard() { revealed = false; fcIndex = (fcIndex-1+fcData.length) % fcData.length; renderFlash(); }
+
+function shuffleCards() {
+  if (mode === 'flash') {
+    fcData.sort(() => Math.random() - 0.5);
+    fcIndex = 0; revealed = false; renderFlash();
+  } else {
+    mcqData.sort(() => Math.random() - 0.5);
+    mcqIndex = 0; mcqAnswered = false; renderMCQ();
+  }
+}
+
+function renderMCQ() {
+  if (!mcqData.length) return;
+  const d = mcqData[mcqIndex];
+  document.getElementById('mcq-cat').textContent = d.cat;
+  document.getElementById('mcq-q').textContent = d.q;
+  document.getElementById('mcq-next-btn').classList.add('hidden');
+  document.getElementById('mcq-explain').classList.remove('show');
+  mcqAnswered = false;
+  const total = mcqData.length;
+  document.getElementById('progress').style.width = ((mcqIndex+1)/total*100) + '%';
+  document.getElementById('progress-label').textContent = (mcqIndex+1) + ' / ' + total;
+  const opts = document.getElementById('mcq-options');
+  opts.innerHTML = '';
+  d.options.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'mcq-option';
+    btn.textContent = String.fromCharCode(65+i) + '.  ' + o;
+    btn.onclick = () => selectMCQ(i);
+    opts.appendChild(btn);
+  });
+  const sg = document.getElementById('score-grid');
+  sg.style.display = (mcqIndex > 0 || mcqCorrect + mcqWrong > 0) ? 'grid' : 'none';
+  updateScorePill();
+  updateScoreGrid();
+}
+
+function selectMCQ(chosen) {
+  if (mcqAnswered) return;
+  mcqAnswered = true;
+  const d = mcqData[mcqIndex];
+  const btns = document.querySelectorAll('.mcq-option');
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === d.correct) b.classList.add('correct');
+    else if (i === chosen && chosen !== d.correct) b.classList.add('wrong');
+  });
+  const isCorrect = chosen === d.correct;
+  if (isCorrect) mcqCorrect++; else mcqWrong++;
+  const ex = document.getElementById('mcq-explain');
+  ex.textContent = (isCorrect ? '✓ Correct — ' : '✗ Wrong — ') + d.explain;
+  ex.style.background = isCorrect ? 'var(--teal-light)' : 'var(--red-light)';
+  ex.style.borderColor = isCorrect ? 'var(--teal-mid)' : 'var(--red-mid)';
+  ex.style.color = isCorrect ? '#085041' : 'var(--red)';
+  ex.classList.add('show');
+  document.getElementById('mcq-next-btn').classList.remove('hidden');
+  document.getElementById('score-grid').style.display = 'grid';
+  updateScorePill();
+  updateScoreGrid();
+}
+
+function nextMCQ() {
+  mcqIndex = (mcqIndex + 1) % mcqData.length;
+  mcqAnswered = false;
+  renderMCQ();
+}
+
+function updateScorePill() {
+  const c = mode === 'flash' ? fcCorrect : mcqCorrect;
+  const w = mode === 'flash' ? fcWrong : mcqWrong;
+  document.getElementById('score-pill').textContent = c + ' ✓   ' + w + ' ✗';
+}
+
+function updateScoreGrid() {
+  document.getElementById('s-correct').textContent = mcqCorrect;
+  document.getElementById('s-wrong').textContent = mcqWrong;
+  const total = mcqCorrect + mcqWrong;
+  document.getElementById('s-pct').textContent = total > 0 ? Math.round(mcqCorrect/total*100) + '%' : '—';
+}
+
+buildFilters();
+renderFlash();
+</script>
+</body>
+</html>
